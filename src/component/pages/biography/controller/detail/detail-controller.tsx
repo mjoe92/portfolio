@@ -204,7 +204,7 @@ const Card = (props: CardProps) => {
     );
   };
 
-  const renderDescription = () => {
+  const renderHeader = () => {
     const collapseClassName = collapse ? "show" : undefined;
 
     const createCertificates = () => {
@@ -233,13 +233,22 @@ const Card = (props: CardProps) => {
           { TextLinkProvider.load(props.placePeriods.flatMap(place => place.cities).sort()) }
         </h5>
         { createCertificates() }
-        <div id={ props.id } className={ `card-detail ${ collapseClassName }` }>
-          { props.description }
-          <span className="show-right-branch"/>
-        </div>
       </div>
     );
   };
+
+  /** The description, enclosed by the detour of the branch on the left side */
+  const renderDescription = () => (
+    <div id={ props.id } className={ "card-detail" + (collapse ? Constants.SPACE + "show" : Constants.EMPTY) }>
+      <div className="card-detail-space">
+        <div className="card-description">{ props.description }</div>
+      </div>
+      <span className="route route-top"/>
+      <span className="route route-left"/>
+      <span className="route route-bottom"/>
+      <span className="route route-next"/>
+    </div>
+  );
 
   const handleDropdownShrunk = (minWidth: number) => {
     const windowWidth = window.innerWidth;
@@ -256,10 +265,11 @@ const Card = (props: CardProps) => {
   };
 
   return (
-    <div className="card">
+    <div className="card history-card">
       <span id={ createLinkRef(props.id, null, "detail") } className="anchor-jump"></span>
       { renderPeriodPlaces() }
       { renderBranch() }
+      { renderHeader() }
       { renderDescription() }
     </div>
   );

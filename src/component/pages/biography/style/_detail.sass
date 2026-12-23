@@ -1,6 +1,19 @@
 @import 'scrollbar'
 @import 'opener'
 
+/*! Branch of the history cards: top + left + bottom line = 0.5s, then the description */
+$branch-width: 2px
+$branch-padding: 15px
+$rounder-size: 16px
+$branch-left: calc($detail-left-min-width + $branch-padding + ($rounder-size - $branch-width) / 2)
+$card-margin: 20px
+$description-distance: 25px
+
+$route-side-duration: 0.1s
+$route-height-duration: 0.3s
+$route-duration: $route-side-duration * 2 + $route-height-duration
+$description-duration: 0.5s
+
 @mixin date-company-text
   .date-company-text, .date-company-text > a > span
     text-transform: uppercase
@@ -13,6 +26,7 @@
     border-bottom: 2px dotted rgba(0, 0, 0, 0)
 
   .date-company-text > a > span:hover
+    transition: none
     font-stretch: condensed
     border-bottom-color: rgba(0, 0, 0, 0.5)
 
@@ -28,6 +42,7 @@
         transition: all 0.5s linear
 
       .active.highlight-text:hover
+        transition: none
         border-bottom-color: rgba(0, 0, 0, 0.5)
         text-decoration-color: transparent
 
@@ -81,13 +96,8 @@
               background-color: $detail-background-color
               display: flex
               flex-direction: row
-              margin: 20px 0
+              margin: $card-margin 0
               border: none
-
-              .text
-                .show-dropdown
-                  p:last-child, ul:last-child, div:last-child
-                    margin-bottom: 0
 
               .date-company
                 max-width: $detail-left-min-width
@@ -107,7 +117,9 @@
                   padding-top: 5px
 
               .branch
-                padding: 0 15px
+                display: flex
+                flex-direction: column
+                padding: 0 $branch-padding
                 order: 2
 
                 .branch-up
@@ -120,8 +132,8 @@
                 .rounder
                   position: relative
                   display: block
-                  width: 16px
-                  height: 16px
+                  width: $rounder-size
+                  height: $rounder-size
                   background-color: $navigation-default-text-color
                   border-radius: 50%
                   border: 3px solid $detail-date-place-color
@@ -143,7 +155,7 @@
                 .branch-down
                   display: block
                   width: 2px
-                  height: 110%
+                  flex-grow: 1
                   background-color: $detail-date-place-color
                   transform: translate(7px, 0)
 
@@ -184,16 +196,87 @@
                   padding-left: 12px
                   background-color: rgb(170, 170, 170)
 
-                .card-detail
-                  max-height: 0
-                  overflow-y: hidden
-                  transition: max-height 0.5s linear
+            .history-card
+              display: grid
+              grid-template-columns: $detail-left-min-width max-content minmax(0, 1fr)
 
-                .card-detail.show
-                  max-height: 800px
+              /* the lines stick to the edges of the description, so they follow its size */
+              .card-detail
+                order: 4
+                grid-column: 1 / -1
+                position: relative
+                display: grid
+                grid-template-rows: 0fr
+                grid-template-columns: minmax(0, 1fr)
+                transition: grid-template-rows $route-height-duration linear ($description-duration + $route-side-duration)
 
-            .card:last-child
-              .branch-down
+              .card-detail-space
+                min-height: 0
+                overflow: hidden
+
+              .card-description
+                padding: $description-distance 0 $description-distance $description-distance
+                opacity: 0
+                visibility: hidden
+                transition: opacity $description-duration linear, visibility $description-duration linear
+
+                > :last-child, > ul:last-child > li:last-child
+                  margin-bottom: 0
+                  padding-bottom: 0
+
+              .route
+                position: absolute
+                background-color: $detail-date-place-color
+
+              .route-top, .route-bottom
+                left: 0
+                width: calc($branch-left + $branch-width)
+                height: $branch-width
+                transform: scaleX(0)
+
+              .route-top
+                top: 0
+                transform-origin: right
+                transition: transform $route-side-duration linear ($description-duration + $route-side-duration + $route-height-duration)
+
+              .route-left
+                top: 0
+                left: 0
+                width: $branch-width
+                height: 100%
+
+              .route-bottom
+                bottom: 0
+                transform-origin: left
+                transition: transform $route-side-duration linear $description-duration
+
+              /* bridges the margin to the next card */
+              .route-next
+                top: 100%
+                left: $branch-left
+                width: $branch-width
+                height: $card-margin
+
+              .card-detail.show
+                grid-template-rows: 1fr
+                transition-delay: $route-side-duration
+
+                .route-top, .route-bottom
+                  transform: scaleX(1)
+
+                .route-top
+                  transition-delay: 0s
+
+                .route-bottom
+                  transition-delay: $route-side-duration + $route-height-duration
+
+                .card-description
+                  opacity: 1
+                  visibility: visible
+                  transition-delay: $route-duration
+
+            .history-card:last-child
+              .branch-down, .route
                 display: none
 
             .card:first-of-type
@@ -335,12 +418,6 @@
                 display: grid
 
                 .text
-                  border-bottom: 2px solid $background-dark-color
-                  padding-bottom: 8px
-
-                  .card-detail.show
-                    max-height: 900px
-
                   h4
                     display: inline-flex
                     gap: 10px
@@ -349,11 +426,25 @@
 
                     @include opener
 
-                  .show-dropdown
-                    padding-right: 14px
-
                 .branch
                   display: none
 
                 .date-company
                   max-width: none
+
+              .history-card
+                grid-template-columns: minmax(0, 1fr)
+                border-bottom: 2px solid $background-dark-color
+                border-radius: 0
+                padding-bottom: 8px
+
+                .card-description
+                  padding: 0
+
+                .route
+                  display: none
+
+@media (prefers-reduced-motion: reduce)
+  .controller .container-biography .detail .scroll .about .info .history-card
+    .card-detail, .card-detail .route, .card-detail .card-description
+      transition: none

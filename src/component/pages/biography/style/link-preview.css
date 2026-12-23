@@ -1,0 +1,71 @@
+/*! 0.5s line drawing (extension, then window), followed by 0.5s snapshot reveal */
+.container-biography .detail {
+  --link-line-color: rgba(0, 0, 0, 0.5);
+}
+.container-biography {
+  /* visible on the dark navigation and on the bright detail side as well */
+}
+.container-biography .navigation {
+  --link-line-color: #999;
+}
+.container-biography .navigation .contacts a > span {
+  border-bottom: 2px dotted transparent;
+}
+.container-biography .navigation .contacts a > span:hover {
+  border-bottom-color: var(--link-line-color);
+}
+
+.link-preview {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+}
+.link-preview img {
+  position: absolute;
+  top: 0;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  animation: link-preview-show 0.5s linear 0.5s forwards;
+}
+.link-preview svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.link-preview path {
+  fill: none;
+  stroke-width: 2px;
+}
+.link-preview .dots {
+  stroke: currentColor;
+  stroke-dasharray: 2px 2px;
+}
+.link-preview mask path {
+  stroke: white;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.link-preview .draw-extension {
+  animation: link-preview-draw 0.15s linear forwards;
+}
+.link-preview .draw-window {
+  animation: link-preview-draw 0.35s linear 0.15s forwards;
+}
+
+@keyframes link-preview-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes link-preview-show {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-preview img, .link-preview .draw-extension, .link-preview .draw-window {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

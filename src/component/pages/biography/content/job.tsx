@@ -1,5 +1,6 @@
 import { HistoryEntry } from "./base-history";
 import { Field } from "./field";
+import ProjectStackTable from "./project-stack-table";
 
 import "../style/experience.css";
 import { TextLinkProvider } from "./text-link-provider";
@@ -9,6 +10,9 @@ import { Certificate } from "./certificate/certificate";
 import { getTranslatedCertificateNames } from "./certificate/certificates-factory";
 import Company = TextLinkProvider.Company;
 import City = TextLinkProvider.City;
+import Website = TextLinkProvider.Website;
+
+const link = (website: Website) => TextLinkProvider.load([website], true);
 
 const jobContent = (t: (key: string) => string): HistoryEntry[] => [
   {
@@ -31,54 +35,86 @@ const jobContent = (t: (key: string) => string): HistoryEntry[] => [
     description: (
       <>
         <p>{ t("bredex-description") }</p>
-        <ul>
-          <p className="sub-title">{ t("server-backend") }</p>
-          <li>{ t("oracle-sql") }</li>
-          <li>
-            { t("java") }
-            &nbsp; ({ t("spring-boot") }
-            ;&nbsp;
-            { t("hibernate") }
-            ,&nbsp;
-            { t("jpa") })
-          </li>
-          <li>{ t("git") }</li>
-        </ul>
-        <ul>
-          <p className="sub-title">{ t("client-frontend") }</p>
-          <li>{ t("java-fx") }</li>
-          <li>
-            { t("typescript") } ({ t("angular") })
-          </li>
-          <li>
-            { t("xml") }
-            ,&nbsp;
-            { t("html") }
-            ,&nbsp;
-            { t("css") }
-          </li>
-        </ul>
-        <ul>
-          <p className="sub-title">{ t("soft-skills") }</p>
-          <li>
-            { t("agile-work") } ({ t("scrum-method") })
-          </li>
-          <li>
-            { t("manager-tools") } - { t("atlassian-boards-jira") }
-          </li>
-        </ul>
-        <ul>
-          <p className="sub-title">{ t("deployment-tools") }</p>
-          <li>
-            { t("remote-artifact-repository") } ({ t("jfrog") })
-          </li>
-          <li>
-            { t("atlassian-tools") } ({ t("bitbucket") }
-            ,&nbsp;
-            { t("bamboo") })
-          </li>
-          <li>{ t("ocp-full") }</li>
-        </ul>
+        <ProjectStackTable
+          projects={ [
+            { name: t("pegman"), timeStart: new Date(2021, 8), timeEnd: new Date(2025, 5) },
+            { name: t("paso"), timeStart: new Date(2025, 8) }
+          ] }
+          categories={ [
+            {
+              title: t("server-backend"),
+              common: [
+                <>{ link(Website.JAVA) } ({ link(Website.SPRING_BOOT) }; { link(Website.HIBERNATE) }, { link(Website.JPA) })</>,
+                t("rest-api"),
+                t("database-design")
+              ],
+              stacks: [
+                [
+                  <>{ link(Website.SPRING_MODULITH) } ({ t("event-driven-modules") })</>,
+                  <>{ link(Website.ORACLE_SQL) } ({ t("complex-migrations") })</>,
+                  <>{ t("message-queue") } ({ t("async-data-import") })</>
+                ],
+                [
+                  link(Website.MY_SQL),
+                  <>{ t("external-data-imports") } ({ t("ssh-client") }, { t("qasl") } - { link(Website.STARBURST) })</>
+                ]
+              ]
+            },
+            {
+              title: t("client-frontend"),
+              common: [
+                <>{ link(Website.JAVA) } ({ link(Website.FX) })</>,
+                <>{ link(Website.HTML) }, { link(Website.CSS) }</>
+              ],
+              stacks: [
+                [
+                  <>{ link(Website.TYPESCRIPT) } ({ link(Website.ANGULAR) }, { link(Website.AG_GRID) }; { t("server-side-pagination") })</>,
+                  link(Website.XML)
+                ],
+                [
+                  <>{ link(Website.THYMELEAF) } ({ t("server-rendered-spa") })</>
+                ]
+              ]
+            },
+            {
+              title: t("soft-skills"),
+              common: [
+                t("requirements-analysis"),
+                t("quality-assurance"),
+                <>{ t("technical-documentation") } ({ link(Website.CONFLUENCE) })</>
+              ],
+              stacks: [
+                [
+                  <>{ t("agile-work") } ({ t("scrum-method") })</>,
+                  <>{ t("manager-tools") } - { link(Website.JIRA) }</>
+                ],
+                [
+                  t("technical-project-lead"),
+                  t("ai-assisted-development")
+                ]
+              ]
+            },
+            {
+              title: t("deployment-tools"),
+              common: [
+                t("ci-cd"),
+                <>{ link(Website.DOCKER) }, { link(Website.KUBERNETES) }</>,
+                <>{ t("remote-artifact-repository") } ({ link(Website.JFROG) })</>
+              ],
+              stacks: [
+                [
+                  <>{ t("atlassian-tools") } ({ link(Website.BITBUCKET) }, { link(Website.BAMBOO) })</>,
+                  <>{ link(Website.OCP_FULL) } ({ t("controlled-rollouts") })</>
+                ],
+                [
+                  link(Website.GITLAB),
+                  link(Website.AZURE),
+                  t("container-deployment")
+                ]
+              ]
+            }
+          ] }
+        />
       </>
     ),
     field: Field.P,

@@ -36,7 +36,7 @@ const languageContent: Language[] = [
   },
   {
     key: "german",
-    oralLevel: Level.B2,
+    oralLevel: Level.C1,
     oralMessage:
       "Begin to learn in the university but kept prociding from BREDEX GmbH",
   },

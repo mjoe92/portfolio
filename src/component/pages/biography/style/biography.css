@@ -37,6 +37,7 @@
   border-radius: 100vw;
 }
 
+/*! Branch of the history cards: top + left + bottom line = 0.5s, then the description */
 .controller .container-biography .detail {
   background: #dbdbdb;
   padding: 10px 20px 10px 40px;
@@ -47,6 +48,7 @@
   transition: all 0.5s linear;
 }
 .controller .container-biography .detail .active.highlight-text:hover {
+  transition: none;
   border-bottom-color: rgba(0, 0, 0, 0.5);
   text-decoration-color: transparent;
 }
@@ -108,9 +110,6 @@
   margin: 20px 0;
   border: none;
 }
-.controller .container-biography .detail .scroll .about .info .card .text .show-dropdown p:last-child, .controller .container-biography .detail .scroll .about .info .card .text .show-dropdown ul:last-child, .controller .container-biography .detail .scroll .about .info .card .text .show-dropdown div:last-child {
-  margin-bottom: 0;
-}
 .controller .container-biography .detail .scroll .about .info .card .date-company {
   max-width: 140px;
   min-width: 140px;
@@ -127,6 +126,7 @@
   border-bottom: 2px dotted rgba(0, 0, 0, 0);
 }
 .controller .container-biography .detail .scroll .about .info .card .date-company .date-company-text > a > span:hover {
+  transition: none;
   font-stretch: condensed;
   border-bottom-color: rgba(0, 0, 0, 0.5);
 }
@@ -141,6 +141,8 @@
   padding-top: 5px;
 }
 .controller .container-biography .detail .scroll .about .info .card .branch {
+  display: flex;
+  flex-direction: column;
   padding: 0 15px;
   order: 2;
 }
@@ -177,7 +179,7 @@
 .controller .container-biography .detail .scroll .about .info .card .branch .branch-down {
   display: block;
   width: 2px;
-  height: 110%;
+  flex-grow: 1;
   background-color: grey;
   transform: translate(7px, 0);
 }
@@ -213,6 +215,7 @@
   border-bottom: 2px dotted rgba(0, 0, 0, 0);
 }
 .controller .container-biography .detail .scroll .about .info .card .text .date-company-text > a > span:hover {
+  transition: none;
   font-stretch: condensed;
   border-bottom-color: rgba(0, 0, 0, 0.5);
 }
@@ -230,15 +233,88 @@
   padding-left: 12px;
   background-color: rgb(170, 170, 170);
 }
-.controller .container-biography .detail .scroll .about .info .card .text .card-detail {
-  max-height: 0;
-  overflow-y: hidden;
-  transition: max-height 0.5s linear;
+.controller .container-biography .detail .scroll .about .info .history-card {
+  display: grid;
+  grid-template-columns: 140px max-content minmax(0, 1fr);
+  /* the lines stick to the edges of the description, so they follow its size */
 }
-.controller .container-biography .detail .scroll .about .info .card .text .card-detail.show {
-  max-height: 800px;
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail {
+  order: 4;
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: minmax(0, 1fr);
+  transition: grid-template-rows 0.3s linear 0.6s;
 }
-.controller .container-biography .detail .scroll .about .info .card:last-child .branch-down {
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail-space {
+  min-height: 0;
+  overflow: hidden;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-description {
+  padding: 25px 0 25px 25px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s linear, visibility 0.5s linear;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-description > :last-child, .controller .container-biography .detail .scroll .about .info .history-card .card-description > ul:last-child > li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .route {
+  position: absolute;
+  background-color: grey;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .route-top, .controller .container-biography .detail .scroll .about .info .history-card .route-bottom {
+  left: 0;
+  width: 164px;
+  height: 2px;
+  transform: scaleX(0);
+}
+.controller .container-biography .detail .scroll .about .info .history-card .route-top {
+  top: 0;
+  transform-origin: right;
+  transition: transform 0.1s linear 0.9s;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .route-left {
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .route-bottom {
+  bottom: 0;
+  transform-origin: left;
+  transition: transform 0.1s linear 0.5s;
+}
+.controller .container-biography .detail .scroll .about .info .history-card {
+  /* bridges the margin to the next card */
+}
+.controller .container-biography .detail .scroll .about .info .history-card .route-next {
+  top: 100%;
+  left: 162px;
+  width: 2px;
+  height: 20px;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail.show {
+  grid-template-rows: 1fr;
+  transition-delay: 0.1s;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail.show .route-top, .controller .container-biography .detail .scroll .about .info .history-card .card-detail.show .route-bottom {
+  transform: scaleX(1);
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail.show .route-top {
+  transition-delay: 0s;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail.show .route-bottom {
+  transition-delay: 0.4s;
+}
+.controller .container-biography .detail .scroll .about .info .history-card .card-detail.show .card-description {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.5s;
+}
+.controller .container-biography .detail .scroll .about .info .history-card:last-child .branch-down, .controller .container-biography .detail .scroll .about .info .history-card:last-child .route {
   display: none;
 }
 .controller .container-biography .detail .scroll .about .info .card:first-of-type .branch-up {
@@ -270,7 +346,7 @@
   margin-top: 6px;
   font-size: 12px;
   width: fit-content;
-  grid-column: 1/3;
+  grid-column: 1 / 3;
 }
 .controller .container-biography .detail .scroll .about .hard-skills .card .skill-bar {
   position: relative;
@@ -373,13 +449,6 @@
   .controller .container-biography .detail .scroll .about .info .card {
     display: grid;
   }
-  .controller .container-biography .detail .scroll .about .info .card .text {
-    border-bottom: 2px solid #000000;
-    padding-bottom: 8px;
-  }
-  .controller .container-biography .detail .scroll .about .info .card .text .card-detail.show {
-    max-height: 900px;
-  }
   .controller .container-biography .detail .scroll .about .info .card .text h4 {
     display: inline-flex;
     gap: 10px;
@@ -395,14 +464,28 @@
   .controller .container-biography .detail .scroll .about .info .card .text h4 svg.show {
     transform: rotate(0);
   }
-  .controller .container-biography .detail .scroll .about .info .card .text .show-dropdown {
-    padding-right: 14px;
-  }
   .controller .container-biography .detail .scroll .about .info .card .branch {
     display: none;
   }
   .controller .container-biography .detail .scroll .about .info .card .date-company {
     max-width: none;
+  }
+  .controller .container-biography .detail .scroll .about .info .history-card {
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 2px solid #000000;
+    border-radius: 0;
+    padding-bottom: 8px;
+  }
+  .controller .container-biography .detail .scroll .about .info .history-card .card-description {
+    padding: 0;
+  }
+  .controller .container-biography .detail .scroll .about .info .history-card .route {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controller .container-biography .detail .scroll .about .info .history-card .card-detail, .controller .container-biography .detail .scroll .about .info .history-card .card-detail .route, .controller .container-biography .detail .scroll .about .info .history-card .card-detail .card-description {
+    transition: none;
   }
 }
 body {

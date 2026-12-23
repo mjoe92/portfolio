@@ -44,3 +44,76 @@ ul
       font-weight: 800
       font-size: 20px
       opacity: 0.8
+
+.project-stacks
+  width: 100%
+  margin-top: $text-margin-bottom
+  table-layout: fixed
+  color: $text-default-color
+
+  th, td
+    border: 1px solid $content-middle-contrast-color
+    padding: 8px
+    vertical-align: top
+
+  th
+    font-weight: 500
+    text-transform: uppercase
+    overflow-wrap: break-word
+
+  thead
+    td
+      width: 65px
+      border: none
+
+    .period
+      display: block
+      font-size: 14px
+      color: $content-middle-contrast-color
+
+  tbody th
+    text-align: center
+    vertical-align: middle
+
+  a
+    color: inherit
+
+  .common
+    text-align: center
+
+  .category
+    display: inline-block
+    max-height: 115px
+    font-style: italic
+    writing-mode: vertical-rl
+    transform: rotate(180deg)
+
+  ul
+    padding-left: 0
+    margin-bottom: 0
+
+@media (max-width: 750px)
+  .project-stacks
+    &, tbody, tr, tbody th, tbody td
+      display: block
+
+    thead
+      display: none
+
+    tbody
+      margin-bottom: $text-margin-bottom
+
+    tbody th, .common
+      text-align: left
+
+    .category
+      max-height: none
+      writing-mode: horizontal-tb
+      transform: none
+
+    tbody td
+      border-top: none
+
+      &::before
+        content: attr(data-project)
+        font-weight: 500

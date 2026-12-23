@@ -82,6 +82,15 @@ const skillContent = (): Skill[] => [
     frameworks: createLinksWithTranslations(Website.JQUERY, Website.JASMINE, Website.KARMA),
   },
   {
+    names: createLinksWithTranslations(Website.RUST),
+    intervals: [
+      {
+        startTime: new Date(2026, 0, 10),
+      },
+    ],
+    frameworks: createLinksWithTranslations(Website.BEVY),
+  },
+  {
     names: createLinksWithTranslations(Website.VBA),
     intervals: [
       {

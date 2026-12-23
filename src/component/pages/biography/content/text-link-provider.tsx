@@ -1,6 +1,7 @@
 import React from "react";
 import { Constants } from "../../../../utils/Constants";
 import { t } from "i18next";
+import TextLink from "./preview/text-link";
 
 const NS = { ns: ["translation", "common"] };
 
@@ -86,7 +87,21 @@ export namespace TextLinkProvider {
     GITLAB = "https://www.gitlab.com/",
     VERCEL = "https://www.vercel.com/",
     RENDER = "https://www.render.com/",
-    NEON = "https://www.neon.com/"
+    NEON = "https://www.neon.com/",
+    RUST = "https://www.rust-lang.org/",
+    BEVY = "https://bevy.org/",
+    STARBURST = "https://www.starburst.io/",
+    SPRING_BOOT = "https://spring.io/projects/spring-boot",
+    SPRING_MODULITH = "https://spring.io/projects/spring-modulith",
+    ORACLE_SQL = "https://www.oracle.com/database/",
+    THYMELEAF = "https://www.thymeleaf.org/",
+    DOCKER = "https://www.docker.com/",
+    KUBERNETES = "https://kubernetes.io/",
+    JFROG = "https://jfrog.com/artifactory/",
+    BITBUCKET = "https://bitbucket.org/",
+    BAMBOO = "https://www.atlassian.com/software/bamboo",
+    JIRA = "https://www.atlassian.com/software/jira",
+    CONFLUENCE = "https://www.atlassian.com/software/confluence"
   }
 
   export const load = (keys: (Company | Institut | City | Website)[], highlight?: boolean, link?: string): React.JSX.Element => {
@@ -98,16 +113,26 @@ export namespace TextLinkProvider {
     </>;
   };
 
-  function mapToLink(key: Company | Institut | City | Website, highlight?: boolean, link?: string): React.JSX.Element {
+  /** Pages to capture for the hover preview, used by scripts/capture-snapshots.mjs */
+  export const getPageLinks = (): string[] => Array.from(keyToLinks.keys())
+  .filter(key => key !== Website.GMAIL)
+  .map(key => createLinkInformation(key).link);
+
+  function createLinkInformation(key: Company | Institut | City | Website): LinkInformation {
     const info: [string, string?] = keyToLinks.get(key)!;
-    let entry: LinkInformation;
     if (isEnum(City, key)) {
-      entry = createCityLink(key, info[0]);
-    } else if (isEnum(Website, key)) {
-      entry = createWebsiteLink(key, info);
-    } else {
-      entry = createInstitutCompanyLink(key, info);
+      return createCityLink(key, info[0]);
     }
+
+    if (isEnum(Website, key)) {
+      return createWebsiteLink(key, info);
+    }
+
+    return createInstitutCompanyLink(key, info);
+  }
+
+  function mapToLink(key: Company | Institut | City | Website, highlight?: boolean, link?: string): React.JSX.Element {
+    const entry = createLinkInformation(key);
 
     let className = "active";
     if (highlight) {
@@ -115,11 +140,7 @@ export namespace TextLinkProvider {
     }
 
     const infoLink = link || entry.link;
-    return (
-      <a key={ infoLink } href={ infoLink } target="_blank" rel="noreferrer">
-        <span className={ className }>{ entry.name }</span>
-      </a>
-    );
+    return <TextLink key={ infoLink } link={ infoLink } name={ entry.name } className={ className }/>;
   }
 
   function isEnum<T extends object>(enumObject: T, value: unknown): value is T[keyof T] {
@@ -184,7 +205,7 @@ export namespace TextLinkProvider {
     [Website.XSLT, [`xslt`]],
     [Website.XML_SCHEMA, [`xml-schema`]],
     [Website.GMAIL, [`djcsurgai@gmail.com`, '/']],
-    [Website.MY_GITHUB, [`github.com/mjoe92`]],
+    [Website.MY_GITHUB, [`github-profile`]],
     [Website.GITLAB, [`gitlab`]],
     [Website.GITHUB, [`github`]],
     [Website.LINKEDIN, [`linkedin.com/csurgai`, `in/jozsef-csurgai`]],
@@ -192,7 +213,21 @@ export namespace TextLinkProvider {
     [Website.AZURE, [`azure-cloud`]],
     [Website.VERCEL, [`vercel`]],
     [Website.RENDER, [`render`]],
-    [Website.NEON, [`neon`]]
+    [Website.NEON, [`neon`]],
+    [Website.RUST, [`rust`]],
+    [Website.BEVY, [`bevy`]],
+    [Website.STARBURST, [`starburst`]],
+    [Website.SPRING_BOOT, [`spring-boot`]],
+    [Website.SPRING_MODULITH, [`spring-modulith`]],
+    [Website.ORACLE_SQL, [`oracle-sql`]],
+    [Website.THYMELEAF, [`thymeleaf`]],
+    [Website.DOCKER, [`docker`]],
+    [Website.KUBERNETES, [`kubernetes`]],
+    [Website.JFROG, [`jfrog`]],
+    [Website.BITBUCKET, [`bitbucket`]],
+    [Website.BAMBOO, [`bamboo`]],
+    [Website.JIRA, [`atlassian-boards-jira`]],
+    [Website.CONFLUENCE, [`confluence`]]
   ]);
 
   function createCityLink(city: City, countryKey: string): LinkInformation {

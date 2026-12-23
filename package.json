@@ -31,6 +31,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "snapshots": "node scripts/capture-snapshots.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
